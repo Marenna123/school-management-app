@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAS Student Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Poppins',sans-serif;background:#f0f4ff;color:#1e293b;font-size:14px;min-height:100vh;}
+
+/* HEADER */
+header{background:linear-gradient(135deg,#0a1628,#003580,#0369a1);color:white;text-align:center;padding:14px 16px 16px;}
+.flag-bar{display:flex;height:4px;margin-bottom:12px;}
+.flag-bar span{flex:1;}
+.f1{background:#FF9933;}.f2{background:white;}.f3{background:#138808;}
+.hdr-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px;}
+.hdr-logo{width:60px;height:60px;border-radius:12px;border:2px solid rgba(249,115,22,0.7);overflow:hidden;background:white;flex-shrink:0;}
+.hdr-logo img{width:100%;height:100%;object-fit:cover;}
+.hdr-text{text-align:left;}
+.hdr-sub{font-size:0.6rem;font-weight:700;letter-spacing:2px;color:#f97316;margin-bottom:2px;}
+.hdr-name{font-size:1.1rem;font-weight:800;color:white;line-height:1.2;}
+.hdr-name span{color:#f97316;}
+.hdr-pill{display:inline-block;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);padding:4px 14px;border-radius:20px;font-size:0.72rem;font-weight:700;margin-top:6px;}
+.hdr-yr{font-size:0.62rem;color:rgba(255,255,255,0.65);margin-top:4px;}
+
+/* NAV */
+nav{display:flex;overflow-x:auto;gap:6px;padding:10px 12px;background:white;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+nav::-webkit-scrollbar{height:0;}
+.nb{flex-shrink:0;border:2px solid #e2e8f0;background:white;color:#64748b;font-family:'Poppins',sans-serif;font-size:0.7rem;font-weight:700;padding:6px 12px;border-radius:20px;cursor:pointer;white-space:nowrap;}
+.nb.on{background:linear-gradient(135deg,#003580,#1a56b0);border-color:transparent;color:white;box-shadow:0 3px 10px rgba(0,53,128,0.3);}
+
+/* MAIN */
+main{padding:12px;max-width:700px;margin:0 auto;}
+.screen{display:none;}.screen.on{display:block;}
+
+/* CARD */
+.card{background:white;border-radius:16px;padding:16px;box-shadow:0 2px 12px rgba(0,53,128,0.08);margin-bottom:12px;border:1px solid rgba(255,255,255,0.8);}
+.card-title{font-size:0.85rem;font-weight:800;color:#003580;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #f0f4ff;}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.stat{background:white;border-radius:14px;padding:14px 10px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.07);border-top:4px solid #003580;}
+.stat.o{border-top-color:#f97316;}.stat.g{border-top-color:#16a34a;}.stat.r{border-top-color:#dc2626;}
+.stat-n{font-size:1.8rem;font-weight:800;color:#003580;line-height:1;}
+.stat.o .stat-n{color:#f97316;}.stat.g .stat-n{color:#16a34a;}.stat.r .stat-n{color:#dc2626;}
+.stat-l{font-size:0.62rem;color:#64748b;font-weight:600;margin-top:4px;}
+
+/* FORM */
+.fg{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;}
+.fg label{font-size:0.65rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.5px;}
+.fg input,.fg select,.fg textarea{border:2px solid #e2e8f0;border-radius:10px;padding:9px 12px;font-family:'Poppins',sans-serif;font-size:0.82rem;color:#1e293b;width:100%;background:#f8faff;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:#003580;outline:none;background:white;}
+.fg textarea{resize:vertical;min-height:56px;}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.full{grid-column:1/-1;}
+
+/* BUTTONS */
+.btn{border:none;border-radius:10px;padding:10px 16px;font-family:'Poppins',sans-serif;font-size:0.78rem;font-weight:700;cursor:pointer;}
+.btn-blue{background:linear-gradient(135deg,#003580,#1a56b0);color:white;box-shadow:0 3px 10px rgba(0,53,128,0.25);}
+.btn-grn{background:linear-gradient(135deg,#16a34a,#15803d);color:white;box-shadow:0 3px 10px rgba(22,163,74,0.25);}
+.btn-org{background:linear-gradient(135deg,#f97316,#ea580c);color:white;box-shadow:0 3px 10px rgba(249,115,22,0.25);}
+.btn-red{background:#dc2626;color:white;font-size:0.68rem;padding:5px 10px;}
+.btn-out{background:white;color:#003580;border:2px solid #003580;}
+.btn-wa{background:linear-gradient(135deg,#25D366,#128C7E);color:white;box-shadow:0 3px 10px rgba(37,211,102,0.25);}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.btn-block{width:100%;padding:12px;font-size:0.85rem;}
+
+/* TABLE */
+.tbl{overflow-x:auto;border-radius:10px;}
+table{width:100%;border-collapse:collapse;}
+th{background:linear-gradient(90deg,#003580,#1a56b0);color:white;padding:9px 8px;font-size:0.65rem;font-weight:700;text-align:center;white-space:nowrap;}
+th.L{text-align:left;}
+td{padding:7px 8px;font-size:0.72rem;border-bottom:1px solid #e2e8f0;text-align:center;}
+td.L{text-align:left;}
+tr:hover td{background:#f8faff;}
+.tf td{background:#eff6ff;font-weight:700;font-size:0.7rem;border-top:2px solid #003580;}
+
+/* BADGE */
+.bgt{display:inline-block;padding:2px 8px;border-radius:10px;font-size:0.6rem;font-weight:700;}
+.bp{background:#dcfce7;color:#16a34a;}.bf{background:#fee2e2;color:#dc2626;}.br{background:#ede9fe;color:#7c3aed;}
+
+/* EXAM GRID */
+.egrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px;}
+.ec{background:white;border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;border:2px solid #e2e8f0;box-shadow:0 2px 6px rgba(0,0,0,0.06);transition:all 0.2s;}
+.ec:active{transform:scale(0.97);}
+.ec.sel{border-color:#f97316;background:#fff8f0;box-shadow:0 4px 14px rgba(249,115,22,0.2);}
+.ec-name{font-size:1rem;font-weight:800;color:#003580;}
+.ec-month{font-size:0.62rem;color:#64748b;margin-top:2px;}
+.ec-max{font-size:0.6rem;color:#f97316;font-weight:700;margin-top:2px;}
+
+/* ENTRY TABLE */
+.etbl th{font-size:0.62rem;padding:6px 5px;}
+.etbl td{padding:4px 4px;}
+.etbl input{width:52px;padding:5px 4px;font-size:0.74rem;text-align:center;border:2px solid #e2e8f0;border-radius:6px;font-family:'Poppins',sans-serif;}
+.etbl input:focus{border-color:#f97316;outline:none;}
+
+/* PROGRESS */
+.pw{background:#e2e8f0;border-radius:10px;height:6px;overflow:hidden;flex:1;}
+.pf{height:100%;border-radius:10px;transition:width 0.4s;}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;align-items:center;justify-content:center;padding:16px;}
+.modal-bg.on{display:flex;}
+.modal{background:white;border-radius:18px;padding:20px;width:100%;max-width:420px;max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3);}
+.modal-ttl{font-size:0.9rem;font-weight:800;color:#003580;margin-bottom:14px;}
+.modal-x{float:right;background:none;border:none;font-size:1.2rem;cursor:pointer;color:#64748b;}
+
+/* SEARCH */
+.srch{display:flex;gap:8px;margin-bottom:10px;}
+.srch input{flex:1;}
+
+/* EMPTY */
+.empty{text-align:center;padding:30px 16px;color:#64748b;}
+.empty .ei{font-size:2rem;margin-bottom:6px;}
+.empty p{font-size:0.78rem;}
+
+/* SECTION LABEL */
+.slbl{font-size:0.65rem;font-weight:700;color:#f97316;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px;}
+
+/* INFO GRID */
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-bottom:12px;}
+.ir{font-size:0.72rem;}.ir b{color:#003580;}
+
+/* PROGRESS CARD */
+#pc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:300;overflow-y:auto;padding:12px;}
+#pc-overlay.on{display:block;}
+.pc-wrap{background:white;border-radius:16px;overflow:hidden;max-width:600px;margin:0 auto;}
+
+/* Share bar */
+.pc-share{background:#1e293b;padding:12px 14px;}
+.pc-share h3{color:white;font-size:0.82rem;font-weight:700;margin-bottom:10px;}
+.pc-wa-btn{width:100%;background:linear-gradient(135deg,#25D366,#128C7E);color:white;border:none;border-radius:12px;padding:12px;font-family:'Poppins',sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.pc-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;}
+.pc-btn{border:none;border-radius:10px;padding:10px 6px;font-family:'Poppins',sans-serif;font-size:0.65rem;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.pc-btn .ic{font-size:1.2rem;}
+.pc-btn-print{background:#dbeafe;color:#1d4ed8;}
+.pc-btn-close{background:#f1f5f9;color:#475569;grid-column:3;}
+
+/* Card design */
+.pc-hdr{background:linear-gradient(135deg,#0a1628,#003580,#0369a1);padding:14px 16px;display:flex;align-items:center;gap:12px;}
+.pc-logo{width:60px;height:60px;border-radius:10px;border:2px solid rgba(249,115,22,0.6);overflow:hidden;background:white;flex-shrink:0;}
+.pc-logo img{width:100%;height:100%;object-fit:cover;}
+.pc-sn{font-size:0.95rem;font-weight:800;color:white;line-height:1.2;}
+.pc-sn span{color:#f97316;}
+.pc-ss{font-size:0.58rem;color:rgba(255,255,255,0.65);margin-top:2px;}
+.pc-ct{font-size:0.6rem;font-weight:700;letter-spacing:1.5px;color:#f97316;margin-top:3px;text-transform:uppercase;}
+.pc-flag{display:flex;height:4px;}
+.pc-flag span{flex:1;}.pf1{background:#FF9933;}.pf2{background:white;}.pf3{background:#138808;}
+.pc-band{background:#eff6ff;padding:6px 14px;display:flex;justify-content:space-between;font-size:0.6rem;font-weight:700;color:#003580;border-bottom:1px solid #dbeafe;flex-wrap:wrap;gap:4px;}
+
+/* Student info */
+.pc-stu{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #e2e8f0;background:#fafbff;}
+.pc-passport{width:64px;height:74px;border:2px solid #003580;border-radius:8px;background:linear-gradient(135deg,#e0e7ff,#dbeafe);display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;}
+.pc-sname{font-size:0.95rem;font-weight:800;color:#003580;padding-bottom:4px;margin-bottom:6px;border-bottom:1px solid #e2e8f0;}
+.pc-sgrid{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;}
+.pc-sr{font-size:0.6rem;color:#475569;}.pc-sr b{color:#1e293b;}
+
+/* Marks table */
+.pc-sec{padding:10px 14px;}
+.pc-sec-t{font-size:0.68rem;font-weight:800;color:#003580;text-transform:uppercase;letter-spacing:1px;border-bottom:2px solid #003580;padding-bottom:4px;margin-bottom:8px;}
+.pc-mt{width:100%;border-collapse:collapse;font-size:0.6rem;}
+.pc-mt th{background:linear-gradient(90deg,#003580,#1a56b0);color:white;padding:5px 5px;text-align:center;font-size:0.58rem;font-weight:700;}
+.pc-mt th.L{text-align:left;}
+.pc-mt td{padding:4px 5px;border-bottom:1px solid #e2e8f0;text-align:center;}
+.pc-mt td.L{text-align:left;font-weight:600;color:#334155;}
+.pc-mt tr:nth-child(even) td{background:#f8faff;}
+.pc-mt .tr td{background:#fffbeb;font-weight:700;color:#92400e;border-top:1px solid #fde68a;}
+.pc-mt .gr td{background:#eff6ff;font-weight:800;border-top:2px solid #003580;}
+
+/* Result */
+.pc-res{margin:0 14px 12px;border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:12px;}
+.pc-res.pass{background:#dcfce7;border:1.5px solid #86efac;}
+.pc-res.fail{background:#fee2e2;border:1.5px solid #fca5a5;}
+.pc-circ{width:52px;height:52px;border-radius:50%;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.pc-res.pass .pc-circ{background:#16a34a;}.pc-res.fail .pc-circ{background:#dc2626;}
+.pc-pct{font-size:0.9rem;font-weight:800;color:white;line-height:1;}
+.pc-pl{font-size:0.44rem;color:rgba(255,255,255,0.8);font-weight:600;}
+.pc-ri{flex:1;}
+.pc-ri h4{font-size:0.82rem;font-weight:800;}
+.pc-res.pass .pc-ri h4{color:#15803d;}.pc-res.fail .pc-ri h4{color:#dc2626;}
+.pc-ri p{font-size:0.6rem;color:#64748b;margin-top:2px;}
+.pc-gb{font-size:1.5rem;font-weight:900;}
+.pc-res.pass .pc-gb{color:#16a34a;}.pc-res.fail .pc-gb{color:#dc2626;}
+
+/* Attend */
+.pc-att{display:flex;align-items:center;gap:8px;background:#f8faff;border-radius:8px;padding:7px 10px;margin-bottom:8px;}
+.pc-att span{font-size:0.6rem;font-weight:700;color:#003580;white-space:nowrap;}
+.pc-att-bar{flex:1;background:#e2e8f0;border-radius:10px;height:7px;overflow:hidden;}
+.pc-att-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#003580,#0ea5e9);}
+
+/* Remarks */
+.pc-rmk{background:#fffbeb;border:1.5px solid #fde68a;border-radius:8px;padding:8px 10px;font-size:0.62rem;color:#92400e;line-height:1.5;font-style:italic;}
+
+/* Signatures */
+.pc-sigs{display:flex;justify-content:space-between;align-items:flex-end;padding:10px 14px;border-top:1px solid #e2e8f0;margin-top:4px;}
+.pc-sig{text-align:center;}
+.pc-sline{width:90px;height:1px;background:#1e293b;margin:18px auto 4px;}
+.pc-slbl{font-size:0.52rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.5px;}
+.pc-seal{width:48px;height:48px;border-radius:50%;border:2px dashed #003580;display:flex;align-items:center;justify-content:center;font-size:0.38rem;color:#003580;font-weight:700;text-align:center;padding:4px;line-height:1.3;}
+
+/* Footer */
+.pc-foot{background:#003580;color:rgba(255,255,255,0.75);padding:7px 14px;font-size:0.52rem;text-align:center;line-height:1.6;}
+
+/* Info modal */
+.info-modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:400;align-items:center;justify-content:center;padding:20px;}
+.info-modal-bg.on{display:flex;}
+.info-modal{background:white;border-radius:16px;padding:22px;width:100%;max-width:320px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,0.25);}
+.info-modal .ic{font-size:1.8rem;margin-bottom:8px;}
+.info-modal p{font-size:0.8rem;color:#1e293b;margin-bottom:18px;line-height:1.6;white-space:pre-wrap;}
+.info-modal button{background:linear-gradient(135deg,#003580,#1a56b0);color:white;border:none;border-radius:10px;padding:10px 28px;font-family:'Poppins',sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer;}
+
+/* Del modals */
+.del-modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:400;align-items:center;justify-content:center;padding:20px;}
+.del-modal-bg.on{display:flex;}
+.del-modal{background:white;border-radius:16px;padding:22px;width:100%;max-width:320px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,0.25);}
+.del-modal .ic{font-size:2rem;margin-bottom:8px;}
+.del-modal h3{font-size:0.9rem;font-weight:700;margin-bottom:6px;}
+.del-modal p{font-size:0.76rem;color:#64748b;margin-bottom:18px;line-height:1.5;}
+.del-modal .del-btns{display:flex;gap:10px;}
+.del-modal .del-btns button{flex:1;padding:10px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:0.8rem;font-weight:700;cursor:pointer;border:none;}
+.del-cancel{background:#f1f5f9;color:#475569;}
+.del-confirm{background:#dc2626;color:white;}
+
+/* Toast */
+#toast{display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1e293b;color:white;padding:9px 20px;border-radius:24px;font-size:0.76rem;font-weight:600;z-index:500;box-shadow:0 4px 16px rgba(0,0,0,0.25);white-space:nowrap;}
+
+@media(max-width:480px){
+  .fgrid{grid-template-columns:1fr;}
+  .egrid{grid-template-columns:1fr 1fr;}
+  .igrid{grid-template-columns:1fr;}
+  .pc-sgrid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGO DATA -->
+<img id="LOGO" src="data:image/jpeg;base64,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" style="display:none" alt="">
+
+<header>
+  <div class="flag-bar"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>
+  <div class="hdr-row">
+    <div class="hdr-logo"><img src="data:image/jpeg;base64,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" alt="Logo"></div>
+    <div class="hdr-text">
+      <div class="hdr-sub">Est. School of Excellence</div>
+      <div class="hdr-name">Sri Swami <span>Vivekananda</span> High School</div>
+    </div>
+  </div>
+  <div class="hdr-pill">🎓 Class 8 – Student Manager</div>
+  <div class="hdr-yr">Academic Year 2026–27 | English Medium</div>
+</header>
+
+<nav>
+  <button class="nb on"  onclick="go('dashboard',this)">📊 Dashboard</button>
+  <button class="nb"     onclick="go('students',this)">👥 Students</button>
+  <button class="nb"     onclick="go('marks',this)">📝 Enter Marks</button>
+  <button class="nb"     onclick="go('results',this)">🏆 Results</button>
+  <button class="nb"     onclick="go('report',this)">📋 Report Card</button>
+  <button class="nb"     onclick="go('whatsapp',this)">💬 WhatsApp</button>
+</nav>
+
+<main>
+
+<!-- DASHBOARD -->
+<div id="scr-dashboard" class="screen on">
+  <div class="stats">
+    <div class="stat">  <div class="stat-n" id="d-total">0</div><div class="stat-l">Total Students</div></div>
+    <div class="stat o"><div class="stat-n" id="d-exams">0</div><div class="stat-l">Exams Done</div></div>
+    <div class="stat g"><div class="stat-n" id="d-pass">0</div> <div class="stat-l">Overall Pass</div></div>
+    <div class="stat r"><div class="stat-n" id="d-fail">0</div> <div class="stat-l">Need Attention</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">🏆 Top 5 Students</div>
+    <div id="d-top5"><div class="empty"><div class="ei">📚</div><p>Add students and marks to see rankings.</p></div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">📊 Exam-wise Class Average</div>
+    <div id="d-avg"><div class="empty"><p>No marks entered yet.</p></div></div>
+  </div>
+</div>
+
+<!-- STUDENTS -->
+<div id="scr-students" class="screen">
+  <div class="btn-row" style="margin-bottom:10px">
+    <button class="btn btn-blue" onclick="openAddStu()">+ Add Student</button>
+    <button class="btn btn-out"  onclick="exportCSV()">⬇ Export List</button>
+  </div>
+  <div class="srch"><input type="text" id="stu-srch" placeholder="🔍 Search name or roll…" oninput="renderStudents()"></div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <div class="tbl">
+      <table>
+        <thead><tr><th class="L">Roll</th><th class="L">Name</th><th class="L">Father</th><th>Mobile</th><th>Action</th></tr></thead>
+        <tbody id="stu-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ENTER MARKS -->
+<div id="scr-marks" class="screen">
+  <div class="card">
+    <div class="card-title">Step 1 — Select Exam</div>
+    <div class="egrid" id="exam-grid"></div>
+  </div>
+  <div class="card" id="marks-card" style="display:none">
+    <div class="card-title" id="marks-card-title">📝 Enter Marks</div>
+    <div id="marks-area"></div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="scr-results" class="screen">
+  <div class="card">
+    <div class="card-title">Step 1 — Select Exam</div>
+    <div class="egrid" id="res-exam-grid"></div>
+  </div>
+  <div id="res-output"></div>
+</div>
+
+<!-- REPORT CARD -->
+<div id="scr-report" class="screen">
+  <div class="card">
+    <div class="card-title">📋 Generate Progress Card</div>
+    <div class="fg"><label>Select Student</label>
+      <select id="rpt-stu"><option value="">-- Select Student --</option></select>
+    </div>
+    <div class="fg"><label>Select Exam</label>
+      <select id="rpt-exam">
+        <option value="ALL">📋 All Exams — Full Year</option>
+        <option value="FA1">📝 FA1 — August</option>
+        <option value="FA2">📝 FA2 — September</option>
+        <option value="SA1">📄 SA1 — October</option>
+        <option value="FA3">📝 FA3 — January</option>
+        <option value="FA4">📝 FA4 — February</option>
+        <option value="SA2">📄 SA2 — March</option>
+      </select>
+    </div>
+    <div class="fgrid">
+      <div class="fg"><label>Admission No</label><input type="text" id="rpt-adm" placeholder="e.g. 2024/001"></div>
+      <div class="fg"><label>Section</label><input type="text" id="rpt-sec" placeholder="e.g. A"></div>
+      <div class="fg"><label>Attendance %</label><input type="number" id="rpt-att" placeholder="e.g. 92" min="0" max="100"></div>
+      <div class="fg"><label>Remarks</label><input type="text" id="rpt-rmk" placeholder="e.g. Excellent!"></div>
+    </div>
+    <button class="btn btn-blue btn-block" onclick="openCard()">🎓 Generate Progress Card</button>
+  </div>
+</div>
+
+<!-- WHATSAPP -->
+<div id="scr-whatsapp" class="screen">
+  <div class="card">
+    <div class="card-title">💬 Select Message Type</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="ec sel" id="wt-custom" onclick="wType('custom')">
+        <div style="font-size:1.3rem">✍️</div>
+        <div style="font-size:0.78rem;font-weight:700;margin-top:4px">Custom Message</div>
+        <div style="font-size:0.62rem;color:#64748b;margin-top:2px">Write your own</div>
+      </div>
+      <div class="ec" id="wt-marks" onclick="wType('marks')">
+        <div style="font-size:1.3rem">📊</div>
+        <div style="font-size:0.78rem;font-weight:700;margin-top:4px">Send Marks</div>
+        <div style="font-size:0.62rem;color:#64748b;margin-top:2px">Exam marks report</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom -->
+  <div class="card" id="wa-custom">
+    <div class="card-title">✍️ Custom Message</div>
+    <div class="fg"><label>Message</label>
+      <textarea id="wa-msg" rows="4" placeholder="Type your message here…" oninput="updateWA()"></textarea>
+    </div>
+    <div class="slbl">Select Students</div>
+    <div style="display:flex;gap:8px;margin-bottom:8px;align-items:center;flex-wrap:wrap">
+      <button class="btn btn-out" style="padding:5px 10px;font-size:0.7rem" onclick="selAll(true)">✅ All</button>
+      <button class="btn btn-out" style="padding:5px 10px;font-size:0.7rem" onclick="selAll(false)">☐ None</button>
+      <span id="wa-count" style="font-size:0.72rem;color:#f97316;font-weight:700">0 selected</span>
+    </div>
+    <div id="wa-list" style="max-height:260px;overflow-y:auto;border:2px solid #e2e8f0;border-radius:10px;padding:6px;margin-bottom:12px"></div>
+    <div id="wa-preview-box" style="display:none;background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:10px;padding:12px;margin-bottom:12px">
+      <div style="font-size:0.6rem;font-weight:700;color:#16a34a;margin-bottom:4px">👁 PREVIEW</div>
+      <div id="wa-preview" style="font-size:0.74rem;white-space:pre-wrap;line-height:1.7;color:#1e293b"></div>
+    </div>
+    <button class="btn btn-wa btn-block" onclick="sendCustom()">📲 Send via WhatsApp</button>
+  </div>
+
+  <!-- Marks -->
+  <div class="card" id="wa-marks" style="display:none">
+    <div class="card-title">📊 Send Exam Marks to Parent</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+      <div class="fg"><label>Student</label>
+        <select id="wa-stu"><option value="">-- Select --</option></select>
+      </div>
+      <div class="fg"><label>Exam</label>
+        <select id="wa-exam" onchange="previewMarks()">
+          <option value="">-- Select --</option>
+          <option>FA1</option><option>FA2</option><option>SA1</option>
+          <option>FA3</option><option>FA4</option><option>SA2</option>
+        </select>
+      </div>
+    </div>
+    <div id="wa-marks-preview-box" style="display:none;background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:10px;padding:12px;margin-bottom:12px">
+      <div style="font-size:0.6rem;font-weight:700;color:#16a34a;margin-bottom:4px">👁 PREVIEW</div>
+      <div id="wa-marks-prev" style="font-size:0.72rem;white-space:pre-wrap;line-height:1.7;color:#1e293b"></div>
+    </div>
+    <button class="btn btn-wa btn-block" onclick="sendMarks()">📲 Send via WhatsApp</button>
+    <div style="margin-top:10px;border-top:1px solid #e2e8f0;padding-top:10px">
+      <div class="slbl" style="margin-bottom:8px">Send to ALL Students</div>
+      <div class="fg" style="margin-bottom:8px"><label>Select Exam</label>
+        <select id="wa-bulk-exam">
+          <option value="">-- Select --</option>
+          <option>FA1</option><option>FA2</option><option>SA1</option>
+          <option>FA3</option><option>FA4</option><option>SA2</option>
+        </select>
+      </div>
+      <button class="btn btn-org btn-block" onclick="loadBulk()">📋 Load All Students</button>
+      <div id="wa-bulk-list" style="margin-top:10px"></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- PROGRESS CARD OVERLAY -->
+<div id="pc-overlay">
+  <div class="pc-wrap">
+    <div class="pc-share">
+      <h3>📤 Share Progress Card</h3>
+      <button class="pc-wa-btn" onclick="pcWhatsApp()">📱 Send Marks via WhatsApp (Works Offline ⭐)</button>
+      <div class="pc-btns">
+        <button class="pc-btn pc-btn-print" onclick="pcPrint()"><span class="ic">🖨️</span>Print / PDF</button>
+        <button class="pc-btn" style="background:#fef3c7;color:#92400e" onclick="pcCopyText()"><span class="ic">📋</span>Copy Text</button>
+        <button class="pc-btn pc-btn-close" onclick="closeCard()"><span class="ic">✕</span>Close</button>
+      </div>
+    </div>
+    <div id="pc-content"></div>
+  </div>
+</div>
+
+<!-- ADD/EDIT STUDENT MODAL -->
+<div class="modal-bg" id="stu-modal">
+  <div class="modal">
+    <button class="modal-x" onclick="closeM('stu-modal')">✕</button>
+    <div class="modal-ttl" id="stu-modal-ttl">Add New Student</div>
+    <div class="fgrid">
+      <div class="fg"><label>Roll Number *</label><input type="number" id="f-roll" placeholder="1"></div>
+      <div class="fg"><label>Gender</label><select id="f-gender"><option>Male</option><option>Female</option></select></div>
+      <div class="fg full"><label>Student Full Name *</label><input type="text" id="f-name" placeholder="Student name"></div>
+      <div class="fg full"><label>Father's Name *</label><input type="text" id="f-father" placeholder="Father name"></div>
+      <div class="fg full"><label>Mother's Name</label><input type="text" id="f-mother" placeholder="Mother name"></div>
+      <div class="fg"><label>Mobile Number</label><input type="tel" id="f-mobile" placeholder="10 digits" maxlength="10"></div>
+      <div class="fg"><label>Aadhaar Number</label><input type="text" id="f-aadhaar" placeholder="12 digits" maxlength="12"></div>
+      <div class="fg full"><label>Address</label><textarea id="f-address" placeholder="Full address"></textarea></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-blue" onclick="saveStu()">💾 Save</button>
+      <button class="btn btn-out"  onclick="closeM('stu-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW STUDENT MODAL -->
+<div class="modal-bg" id="view-modal">
+  <div class="modal">
+    <button class="modal-x" onclick="closeM('view-modal')">✕</button>
+    <div class="modal-ttl">Student Details</div>
+    <div id="view-content"></div>
+    <div class="btn-row"><button class="btn btn-out" onclick="closeM('view-modal')">Close</button></div>
+  </div>
+</div>
+
+<!-- INFO MODAL -->
+<div class="info-modal-bg" id="info-modal">
+  <div class="info-modal">
+    <div class="ic" id="info-icon">ℹ️</div>
+    <p id="info-msg"></p>
+    <button onclick="document.getElementById('info-modal').classList.remove('on')">OK</button>
+  </div>
+</div>
+
+<!-- DELETE STUDENT MODAL -->
+<div class="del-modal-bg" id="del-stu-modal">
+  <div class="del-modal">
+    <div class="ic">👤</div>
+    <h3 style="color:#dc2626">Delete Student?</h3>
+    <p>This will delete the student and all their marks permanently.</p>
+    <div class="del-btns">
+      <button class="del-cancel" onclick="document.getElementById('del-stu-modal').classList.remove('on')">Cancel</button>
+      <button class="del-confirm" id="del-stu-btn">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+// ═══════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════
+var SCHOOL   = 'Sri Swami Vivekananda High School';
+var YEAR     = '2026-27';
+var SUBJECTS = ['Telugu','Hindi','English','Maths','Physics','Chemistry','Social'];
+var EXAMS    = [
+  {name:'FA1',month:'August',   max:35},
+  {name:'FA2',month:'September',max:35},
+  {name:'SA1',month:'October',  max:100},
+  {name:'FA3',month:'January',  max:35},
+  {name:'FA4',month:'February', max:35},
+  {name:'SA2',month:'March',    max:100}
+];
+var PASS = 35;
+
+// ═══════════════════════════════════
+// DATA
+// ═══════════════════════════════════
+function load() {
+  try { return JSON.parse(localStorage.getItem('ssvhs8') || '[]'); }
+  catch(e) { return []; }
+}
+function save(arr) { localStorage.setItem('ssvhs8', JSON.stringify(arr)); }
+
+var students = load();
+var editId   = null;
+var selExam  = null;
+var curCardStu = null;
+
+// ═══════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════
+function go(id, btn) {
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('on'); });
+  document.querySelectorAll('.nb').forEach(function(b){ b.classList.remove('on'); });
+  document.getElementById('scr-'+id).classList.add('on');
+  btn.classList.add('on');
+  if (id==='dashboard') renderDash();
+  if (id==='students')  renderStudents();
+  if (id==='marks')     renderExamGrid();
+  if (id==='results')   renderResGrid();
+  if (id==='report')    populateRptSel();
+  if (id==='whatsapp')  initWA();
+}
+
+// ═══════════════════════════════════
+// MODAL
+// ═══════════════════════════════════
+function openM(id)  { document.getElementById(id).classList.add('on'); }
+function closeM(id) { document.getElementById(id).classList.remove('on'); }
+
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  setTimeout(function(){ t.style.display='none'; }, 2500);
+}
+
+function showInfo(msg, icon) {
+  document.getElementById('info-msg').textContent  = msg;
+  document.getElementById('info-icon').textContent = icon || 'ℹ️';
+  document.getElementById('info-modal').classList.add('on');
+}
+
+// ═══════════════════════════════════
+// STUDENTS
+// ═══════════════════════════════════
+function openAddStu() {
+  editId = null;
+  document.getElementById('stu-modal-ttl').textContent = 'Add New Student';
+  ['roll','name','father','mother','mobile','aadhaar','address'].forEach(function(f){
+    document.getElementById('f-'+f).value = '';
+  });
+  document.getElementById('f-gender').value = 'Male';
+  openM('stu-modal');
+}
+
+function openEditStu(id) {
+  var s = students.find(function(x){ return x.id===id; });
+  if (!s) return;
+  editId = id;
+  document.getElementById('stu-modal-ttl').textContent = 'Edit Student';
+  document.getElementById('f-roll').value    = s.roll;
+  document.getElementById('f-name').value    = s.name;
+  document.getElementById('f-father').value  = s.father;
+  document.getElementById('f-mother').value  = s.mother  || '';
+  document.getElementById('f-mobile').value  = s.mobile  || '';
+  document.getElementById('f-aadhaar').value = s.aadhaar || '';
+  document.getElementById('f-address').value = s.address || '';
+  document.getElementById('f-gender').value  = s.gender  || 'Male';
+  openM('stu-modal');
+}
+
+function saveStu() {
+  var roll   = document.getElementById('f-roll').value.trim();
+  var name   = document.getElementById('f-name').value.trim();
+  var father = document.getElementById('f-father').value.trim();
+  if (!roll||!name||!father) { showInfo('Please fill Roll Number, Name and Father Name.','⚠️'); return; }
+  if (students.find(function(s){ return s.roll==roll && s.id!==editId; })) {
+    showInfo('Roll number '+roll+' already exists!','⚠️'); return;
+  }
+  var obj = {
+    roll:parseInt(roll), name:name, father:father,
+    mother:  document.getElementById('f-mother').value.trim(),
+    mobile:  document.getElementById('f-mobile').value.trim(),
+    aadhaar: document.getElementById('f-aadhaar').value.trim(),
+    address: document.getElementById('f-address').value.trim(),
+    gender:  document.getElementById('f-gender').value
+  };
+  if (editId) {
+    var idx = students.findIndex(function(s){ return s.id===editId; });
+    students[idx] = Object.assign({}, students[idx], obj);
+  } else {
+    students.push(Object.assign({id:Date.now(), marks:{}}, obj));
+  }
+  save(students); closeM('stu-modal'); renderStudents();
+}
+
+function deleteStu(id) {
+  document.getElementById('del-stu-modal').classList.add('on');
+  document.getElementById('del-stu-btn').onclick = function() {
+    students = students.filter(function(s){ return s.id!==id; });
+    save(students);
+    document.getElementById('del-stu-modal').classList.remove('on');
+    renderStudents();
+    toast('Student deleted.');
+  };
+}
+
+function viewStu(id) {
+  var s = students.find(function(x){ return x.id===id; });
+  if (!s) return;
+  document.getElementById('view-content').innerHTML =
+    '<div class="igrid">' +
+    '<div class="ir">Roll No: <b>'+s.roll+'</b></div>' +
+    '<div class="ir">Gender: <b>'+(s.gender||'-')+'</b></div>' +
+    '<div class="ir" style="grid-column:1/-1">Name: <b>'+s.name+'</b></div>' +
+    '<div class="ir" style="grid-column:1/-1">Father: <b>'+s.father+'</b></div>' +
+    '<div class="ir" style="grid-column:1/-1">Mother: <b>'+(s.mother||'-')+'</b></div>' +
+    '<div class="ir">Mobile: <b>'+(s.mobile||'-')+'</b></div>' +
+    '<div class="ir">Aadhaar: <b>'+(s.aadhaar||'-')+'</b></div>' +
+    '<div class="ir" style="grid-column:1/-1">Address: <b>'+(s.address||'-')+'</b></div>' +
+    '</div>';
+  openM('view-modal');
+}
+
+function renderStudents() {
+  var q = (document.getElementById('stu-srch')?document.getElementById('stu-srch').value:'').toLowerCase();
+  var list = students.filter(function(s){ return !q||s.name.toLowerCase().includes(q)||String(s.roll).includes(q); })
+                     .sort(function(a,b){ return a.roll-b.roll; });
+  var tbody = document.getElementById('stu-tbody');
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="5"><div class="empty"><div class="ei">👤</div><p>'+(q?'No results.':'No students yet.')+'</p></div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.map(function(s){
+    return '<tr><td class="L"><b>'+s.roll+'</b></td><td class="L">'+s.name+'</td><td class="L">'+s.father+'</td><td>'+(s.mobile||'-')+'</td>' +
+           '<td><button class="btn btn-out" style="padding:4px 8px;font-size:0.65rem;margin:1px" onclick="viewStu('+s.id+')">👁</button>' +
+           '<button class="btn btn-blue" style="padding:4px 8px;font-size:0.65rem;margin:1px" onclick="openEditStu('+s.id+')">✏️</button>' +
+           '<button class="btn btn-red" style="margin:1px" onclick="deleteStu('+s.id+')">🗑</button></td></tr>';
+  }).join('');
+}
+
+// ═══════════════════════════════════
+// EXAM GRID
+// ═══════════════════════════════════
+function renderExamGrid() {
+  selExam = null;
+  document.getElementById('marks-card').style.display = 'none';
+  var grid = document.getElementById('exam-grid');
+  grid.innerHTML = '';
+  EXAMS.forEach(function(e) {
+    var div = document.createElement('div');
+    div.className = 'ec';
+    div.id = 'ep-'+e.name;
+    div.innerHTML = '<div class="ec-name">'+e.name+'</div><div class="ec-month">'+e.month+'</div><div class="ec-max">Max: '+e.max+'</div>';
+    div.addEventListener('click', (function(name){ return function(){ pickExam(name); }; })(e.name));
+    grid.appendChild(div);
+  });
+}
+
+function pickExam(name) {
+  selExam = name;
+  document.querySelectorAll('#exam-grid .ec').forEach(function(c){ c.classList.remove('sel'); });
+  var el = document.getElementById('ep-'+name);
+  if (el) el.classList.add('sel');
+  renderMarksTable(name);
+}
+
+// ═══════════════════════════════════
+// MARKS ENTRY
+// ═══════════════════════════════════
+function renderMarksTable(name) {
+  var exam   = EXAMS.find(function(e){ return e.name===name; });
+  var card   = document.getElementById('marks-card');
+  var area   = document.getElementById('marks-area');
+  document.getElementById('marks-card-title').textContent = 'Class 8 — '+name+' ('+exam.month+') — Max: '+exam.max+' marks each';
+  card.style.display = 'block';
+
+  var sorted = students.slice().sort(function(a,b){ return a.roll-b.roll; });
+  if (!sorted.length) {
+    area.innerHTML = '<div class="empty"><div class="ei">👤</div><p>No students added yet.</p></div>';
+    return;
+  }
+
+  var html = '<div class="tbl"><table class="etbl"><thead><tr><th class="L">Roll</th><th class="L" style="min-width:90px">Name</th>';
+  SUBJECTS.forEach(function(s){ html += '<th>'+s.substring(0,4)+'<br><small>/'+exam.max+'</small></th>'; });
+  html += '<th>Total</th><th>%</th></tr></thead><tbody>';
+
+  sorted.forEach(function(s) {
+    var tot=0,cnt=0;
+    SUBJECTS.forEach(function(sub){ var m=s.marks&&s.marks[name]&&s.marks[name][sub]!==undefined?s.marks[name][sub]:undefined; if(m!==undefined){tot+=m;cnt++;} });
+    var fullMax = exam.max * SUBJECTS.length;
+    var pct = cnt===SUBJECTS.length ? Math.round((tot/fullMax)*100) : null;
+    html += '<tr><td class="L"><b>'+s.roll+'</b></td><td class="L" style="font-size:0.65rem">'+s.name+'</td>';
+    SUBJECTS.forEach(function(sub){
+      var val = s.marks&&s.marks[name]?s.marks[name][sub]:'';
+      html += '<td><input type="number" min="0" max="'+exam.max+'" value="'+(val!==undefined?val:'')+'" data-sid="'+s.id+'" data-sub="'+sub+'" data-exam="'+name+'" data-max="'+exam.max+'" class="mk-inp"></td>';
+    });
+    html += '<td id="rt-'+s.id+'" style="font-weight:800;color:#003580">'+(cnt>0?tot:'-')+'</td>';
+    html += '<td id="rp-'+s.id+'" style="font-weight:700;color:'+(pct!==null?pctColor(pct):'#94a3b8')+'">'+(pct!==null?pct+'%':'-')+'</td></tr>';
+  });
+
+  html += '</tbody><tfoot>';
+  html += '<tr class="tf"><td colspan="2" class="L">📊 Subject Total</td>';
+  SUBJECTS.forEach(function(sub){ html += '<td id="st-'+sub+'-'+name+'">-</td>'; });
+  html += '<td colspan="2"></td></tr>';
+  html += '<tr class="tf"><td colspan="2" class="L">📈 Average</td>';
+  SUBJECTS.forEach(function(sub){ html += '<td id="sa-'+sub+'-'+name+'">-</td>'; });
+  html += '<td colspan="2"></td></tr></tfoot></table></div>';
+  html += '<div class="btn-row"><button class="btn btn-grn" data-exam="'+name+'" class="save-all-btn">💾 Save All Marks</button></div>';
+  area.innerHTML = html;
+  // Attach events via delegation (no inline onclick needed)
+  area.querySelectorAll('.mk-inp').forEach(function(inp){
+    inp.addEventListener('input', function(){ onMark(this, parseFloat(this.dataset.max), this.dataset.exam); });
+    inp.addEventListener('change', function(){ autoSave(this, this.dataset.exam); });
+  });
+  var saveBtn = area.querySelector('.save-all-btn');
+  if (saveBtn) saveBtn.addEventListener('click', function(){ saveAll(this.dataset.exam); });
+  updateSubTotals(name);
+}
+
+function onMark(inp, max, name) {
+  var v = parseFloat(inp.value);
+  if (isNaN(v)) return;
+  if (v<0) inp.value=0; if (v>max) inp.value=max;
+  var sid  = parseInt(inp.dataset.sid);
+  var exam = EXAMS.find(function(e){ return e.name===name; });
+  var tot=0,cnt=0;
+  SUBJECTS.forEach(function(sub){
+    var el = document.querySelector('input[data-sid="'+sid+'"][data-sub="'+sub+'"]');
+    if (el&&el.value!==''){tot+=parseFloat(el.value)||0;cnt++;}
+  });
+  var fullMax = exam.max*SUBJECTS.length;
+  var pct = cnt===SUBJECTS.length?Math.round((tot/fullMax)*100):null;
+  var rt = document.getElementById('rt-'+sid);
+  var rp = document.getElementById('rp-'+sid);
+  if (rt) rt.textContent = cnt>0?tot:'-';
+  if (rp) { rp.textContent=pct!==null?pct+'%':'-'; rp.style.color=pct!==null?pctColor(pct):'#94a3b8'; }
+  updateSubTotals(name);
+}
+
+function autoSave(inp, name) {
+  var sid = parseInt(inp.dataset.sid);
+  var sub = inp.dataset.sub;
+  var s   = students.find(function(x){ return x.id===sid; });
+  if (!s) return;
+  if (!s.marks) s.marks={};
+  if (!s.marks[name]) s.marks[name]={};
+  if (inp.value!=='') s.marks[name][sub]=parseFloat(inp.value);
+  else delete s.marks[name][sub];
+  save(students);
+}
+
+function saveAll(name) {
+  students.forEach(function(s){
+    if (!s.marks) s.marks={};
+    if (!s.marks[name]) s.marks[name]={};
+    SUBJECTS.forEach(function(sub){
+      var el = document.querySelector('input[data-sid="'+s.id+'"][data-sub="'+sub+'"]');
+      if (!el) return;
+      if (el.value!=='') s.marks[name][sub]=parseFloat(el.value);
+      else delete s.marks[name][sub];
+    });
+  });
+  save(students); updateSubTotals(name); toast('✅ Marks saved for '+name+'!');
+}
+
+function updateSubTotals(name) {
+  SUBJECTS.forEach(function(sub){
+    var vals=[];
+    students.forEach(function(s){
+      var el=document.querySelector('input[data-sid="'+s.id+'"][data-sub="'+sub+'"]');
+      if (el){if(el.value!=='')vals.push(parseFloat(el.value));}
+      else if(s.marks&&s.marks[name]&&s.marks[name][sub]!==undefined) vals.push(s.marks[name][sub]);
+    });
+    var tEl=document.getElementById('st-'+sub+'-'+name);
+    var aEl=document.getElementById('sa-'+sub+'-'+name);
+    if (tEl) tEl.textContent = vals.length?vals.reduce(function(a,b){return a+b;},0):'-';
+    if (aEl) aEl.textContent = vals.length?(vals.reduce(function(a,b){return a+b;},0)/vals.length).toFixed(1):'-';
+  });
+}
+
+// ═══════════════════════════════════
+// RESULTS
+// ═══════════════════════════════════
+function renderResGrid() {
+  document.getElementById('res-output').innerHTML = '';
+  var grid = document.getElementById('res-exam-grid');
+  grid.innerHTML = '';
+  EXAMS.forEach(function(e) {
+    var div = document.createElement('div');
+    div.className = 'ec';
+    div.id = 'rp-' + e.name;
+    div.innerHTML = '<div class="ec-name">' + e.name + '</div>' +
+                    '<div class="ec-month">' + e.month + '</div>' +
+                    '<div class="ec-max">Max: ' + e.max + '</div>';
+    div.addEventListener('click', (function(n) { return function() { showRes(n); }; })(e.name));
+    grid.appendChild(div);
+  });
+}
+
+function showRes(name) {
+  document.querySelectorAll('#res-exam-grid .ec').forEach(function(c){ c.classList.remove('sel'); });
+  var el=document.getElementById('rp-'+name); if(el) el.classList.add('sel');
+  var exam   = EXAMS.find(function(e){ return e.name===name; });
+  var sorted = students.slice().sort(function(a,b){ return a.roll-b.roll; });
+  var out    = document.getElementById('res-output');
+  if (!sorted.length) { out.innerHTML='<div class="card"><div class="empty"><div class="ei">👤</div><p>No students added.</p></div></div>'; return; }
+
+  var withTot = sorted.map(function(s){
+    var tot=0,cnt=0;
+    SUBJECTS.forEach(function(sub){ var m=s.marks&&s.marks[name]?s.marks[name][sub]:undefined; if(m!==undefined){tot+=m;cnt++;} });
+    var fullMax=exam.max*SUBJECTS.length;
+    var pct=cnt===SUBJECTS.length?Math.round((tot/fullMax)*100):null;
+    return Object.assign({},s,{tot:cnt>0?tot:null,pct:pct,hasAll:cnt===SUBJECTS.length});
+  });
+
+  var ranked = withTot.filter(function(s){ return s.hasAll; }).sort(function(a,b){ return b.tot-a.tot; });
+  ranked.forEach(function(s,i){
+    var idx=withTot.findIndex(function(x){ return x.id===s.id; });
+    if(idx>=0) withTot[idx].rank=i+1;
+  });
+
+  var subjTot={},subjAvg={};
+  SUBJECTS.forEach(function(sub){
+    var vals=sorted.map(function(s){ return s.marks&&s.marks[name]?s.marks[name][sub]:undefined; }).filter(function(v){ return v!==undefined; });
+    subjTot[sub]=vals.length?vals.reduce(function(a,b){return a+b;},0):null;
+    subjAvg[sub]=vals.length?(vals.reduce(function(a,b){return a+b;},0)/vals.length).toFixed(1):null;
+  });
+
+  var passC=withTot.filter(function(s){ return s.pct!==null&&s.pct>=PASS; }).length;
+  var failC=withTot.filter(function(s){ return s.pct!==null&&s.pct<PASS; }).length;
+
+  var html =
+    '<div class="stats"><div class="stat"><div class="stat-n">'+sorted.length+'</div><div class="stat-l">Students</div></div>' +
+    '<div class="stat o"><div class="stat-n">'+(exam.max*SUBJECTS.length)+'</div><div class="stat-l">Max Marks</div></div>' +
+    '<div class="stat g"><div class="stat-n">'+passC+'</div><div class="stat-l">Passed</div></div>' +
+    '<div class="stat r"><div class="stat-n">'+failC+'</div><div class="stat-l">Failed</div></div></div>' +
+    '<div class="card" style="padding:0;overflow:hidden"><div style="padding:12px 14px 0"><div class="card-title">Class 8 — '+name+' ('+exam.month+') Results</div></div>' +
+    '<div class="tbl"><table><thead><tr><th>Rank</th><th class="L">Roll</th><th class="L">Name</th>' +
+    SUBJECTS.map(function(s){ return '<th>'+s.substring(0,4)+'</th>'; }).join('') +
+    '<th>Total</th><th>%</th><th>Result</th></tr></thead><tbody>';
+
+  withTot.forEach(function(s){
+    var passed=s.pct!==null&&s.pct>=PASS;
+    html += '<tr><td>'+(s.rank?'<span class="bgt br">#'+s.rank+'</span>':'-')+'</td>' +
+            '<td class="L"><b>'+s.roll+'</b></td><td class="L" style="font-size:0.65rem">'+s.name+'</td>' +
+            SUBJECTS.map(function(sub){ var m=s.marks&&s.marks[name]?s.marks[name][sub]:undefined; return '<td>'+(m!==undefined?m:'-')+'</td>'; }).join('') +
+            '<td><b>'+(s.tot!==null?s.tot:'-')+'</b></td>' +
+            '<td style="font-weight:700;color:'+(s.pct!==null?pctColor(s.pct):'#94a3b8')+'">'+(s.pct!==null?s.pct+'%':'-')+'</td>' +
+            '<td>'+(s.pct!==null?'<span class="bgt '+(passed?'bp':'bf')+'">'+(passed?'Pass':'Fail')+'</span>':'-')+'</td></tr>';
+  });
+
+  html += '</tbody><tfoot><tr class="tf"><td colspan="3" class="L">📊 Subject Total</td>' +
+    SUBJECTS.map(function(sub){ return '<td>'+(subjTot[sub]!==null?subjTot[sub]:'-')+'</td>'; }).join('') +
+    '<td colspan="3"></td></tr>' +
+    '<tr class="tf"><td colspan="3" class="L">📈 Average</td>' +
+    SUBJECTS.map(function(sub){ return '<td>'+(subjAvg[sub]!==null?subjAvg[sub]:'-')+'</td>'; }).join('') +
+    '<td colspan="3"></td></tr></tfoot></table></div></div>';
+
+  if (ranked.length) {
+    html += '<div class="card"><div class="card-title">🥇 Top 3 — '+name+'</div>';
+    ranked.slice(0,3).forEach(function(s,i){
+      html += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">' +
+        '<div style="width:28px;height:28px;border-radius:50%;background:'+(i===0?'#f59e0b':i===1?'#94a3b8':'#b45309')+';color:white;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:800;flex-shrink:0">'+(i===0?'🥇':i===1?'🥈':'🥉')+'</div>' +
+        '<div style="flex:1"><div style="font-size:0.78rem;font-weight:700">'+s.roll+'. '+s.name+'</div>' +
+        '<div class="pw"><div class="pf" style="width:'+s.pct+'%;background:'+pctColor(s.pct)+'"></div></div></div>' +
+        '<div style="font-size:0.8rem;font-weight:800;color:#003580">'+s.tot+' <span style="font-size:0.65rem;color:#64748b">('+s.pct+'%)</span></div></div>';
+    });
+    html += '</div>';
+  }
+  out.innerHTML = html;
+}
+
+// ═══════════════════════════════════
+// REPORT CARD
+// ═══════════════════════════════════
+function populateRptSel() {
+  var sorted = students.slice().sort(function(a,b){ return a.roll-b.roll; });
+  document.getElementById('rpt-stu').innerHTML =
+    '<option value="">-- Select Student --</option>' +
+    sorted.map(function(s){ return '<option value="'+s.id+'">'+s.roll+'. '+s.name+'</option>'; }).join('');
+}
+
+function openCard() {
+  var id = parseInt(document.getElementById('rpt-stu').value);
+  if (!id) { showInfo('Please select a student.','⚠️'); return; }
+  var s = students.find(function(x){ return x.id===id; });
+  if (!s) return;
+  curCardStu = s;
+  var examSel  = document.getElementById('rpt-exam').value;
+  var admno    = document.getElementById('rpt-adm').value.trim() || '-';
+  var section  = document.getElementById('rpt-sec').value.trim() || 'A';
+  var attend   = document.getElementById('rpt-att').value.trim() || '-';
+  var remarks  = document.getElementById('rpt-rmk').value.trim() || 'Keep up the good work!';
+  renderCard(s, examSel, admno, section, attend, remarks);
+  document.getElementById('pc-overlay').classList.add('on');
+}
+
+function closeCard() {
+  document.getElementById('pc-overlay').classList.remove('on');
+}
+
+function renderCard(s, examSel, admno, section, attend, remarks) {
+  var logoSrc = document.getElementById('LOGO').src;
+  var examList = examSel==='ALL' ? EXAMS : EXAMS.filter(function(e){ return e.name===examSel; });
+  var isSingle = examSel!=='ALL';
+  var singleExam = isSingle ? EXAMS.find(function(e){ return e.name===examSel; }) : null;
+
+  var grandTot=0, grandMax=0;
+  var examRows='';
+
+  examList.forEach(function(exam){
+    var rowTot=0,rowCnt=0;
+    var cells = SUBJECTS.map(function(sub){
+      var m=s.marks&&s.marks[exam.name]?s.marks[exam.name][sub]:undefined;
+      if(m!==undefined){rowTot+=m;rowCnt++;}
+      return '<td>'+(m!==undefined?m:'-')+'</td>';
+    }).join('');
+    var fullMax=exam.max*SUBJECTS.length;
+    if(rowCnt>0){grandTot+=rowTot;grandMax+=fullMax;}
+    var pct=rowCnt===SUBJECTS.length?Math.round((rowTot/fullMax)*100):null;
+    var grd=pct!==null?getGrade(pct):'-';
+    var passed=pct!==null&&pct>=PASS;
+    examRows += '<tr><td class="L"><b>'+exam.name+'</b><br><span style="font-size:0.5rem;color:#64748b">'+exam.month+'</span></td>' +
+      '<td>'+exam.max+'</td>'+cells +
+      '<td><b>'+(rowCnt>0?rowTot:'-')+'</b></td>' +
+      '<td style="font-weight:700;color:'+(pct!==null?pctColor(pct):'#94a3b8')+'">'+(pct!==null?pct+'%':'-')+'</td>' +
+      '<td><b>'+grd+'</b></td>' +
+      '<td>'+(pct!==null?'<b style="color:'+(passed?'#16a34a':'#dc2626')+'">'+(passed?'Pass':'Fail')+'</b>':'-')+'</td></tr>';
+  });
+
+  // Subject totals
+  var subjTotCells = SUBJECTS.map(function(sub){
+    var vals=examList.map(function(e){ return s.marks&&s.marks[e.name]?s.marks[e.name][sub]:undefined; }).filter(function(v){ return v!==undefined; });
+    return '<td>'+(vals.length?vals.reduce(function(a,b){return a+b;},0):'-')+'</td>';
+  }).join('');
+
+  var overallPct = grandMax?Math.round((grandTot/grandMax)*100):null;
+  var og = overallPct!==null?getGrade(overallPct):'-';
+  var overallPass = overallPct!==null&&overallPct>=PASS;
+
+  var attendNum = parseFloat(attend);
+  var attPct = isNaN(attendNum)?0:Math.min(attendNum,100);
+
+  // Rank
+  var ranked = students.map(function(st){
+    var t=0,m=0,c=0;
+    EXAMS.forEach(function(e){ SUBJECTS.forEach(function(sub){ var v=st.marks&&st.marks[e.name]?st.marks[e.name][sub]:undefined; if(v!==undefined){t+=v;m+=e.max;c++;} }); });
+    return {id:st.id,pct:c?Math.round((t/m)*100):null};
+  }).filter(function(x){ return x.pct!==null; }).sort(function(a,b){ return b.pct-a.pct; });
+  var rankIdx=ranked.findIndex(function(x){ return x.id===s.id; });
+  var rank=rankIdx>=0?rankIdx+1:null;
+
+  var html =
+    '<div class="pc-hdr">' +
+    '<div class="pc-logo"><img src="'+logoSrc+'" alt="Logo"></div>' +
+    '<div><div class="pc-sn">Sri Swami <span>Vivekananda</span> High School</div>' +
+    '<div class="pc-ss">Chinna Guruvaluru | Estd. 1996</div>' +
+    '<div class="pc-ct">'+(isSingle?'📝 '+singleExam.name+' — '+singleExam.month+' Progress Card':'⭐ Full Year Progress Card')+'</div></div></div>' +
+    '<div class="pc-flag"><span class="pf1"></span><span class="pf2"></span><span class="pf3"></span></div>' +
+    '<div class="pc-band"><span>AY: 2026–27</span><span>Class 8 – '+section+'</span>' +
+    (isSingle?'<span>'+singleExam.name+' — '+singleExam.month+'</span>':'') +
+    (rank?'<span>Rank: #'+rank+'/'+ranked.length+'</span>':'')+'</div>' +
+
+    '<div class="pc-stu"><div class="pc-passport">👤</div>' +
+    '<div style="flex:1"><div class="pc-sname">'+s.name+'</div>' +
+    '<div class="pc-sgrid">' +
+    '<div class="pc-sr">Roll: <b>'+s.roll+'</b></div><div class="pc-sr">Adm: <b>'+admno+'</b></div>' +
+    '<div class="pc-sr">Father: <b>'+s.father+'</b></div><div class="pc-sr">Mother: <b>'+(s.mother||'-')+'</b></div>' +
+    '<div class="pc-sr">Mobile: <b>'+(s.mobile||'-')+'</b></div><div class="pc-sr">Gender: <b>'+(s.gender||'-')+'</b></div>' +
+    '</div></div></div>' +
+
+    '<div class="pc-sec"><div class="pc-att">' +
+    '<span>Attendance:</span><div class="pc-att-bar"><div class="pc-att-fill" style="width:'+attPct+'%"></div></div>' +
+    '<span style="width:40px;text-align:right">'+attend+(attend!=='-'?'%':'')+'</span></div></div>' +
+
+    '<div class="pc-sec"><div class="pc-sec-t">📝 Marks</div>' +
+    '<div style="overflow-x:auto"><table class="pc-mt"><thead><tr>' +
+    '<th class="L">Exam</th><th>Max</th>' +
+    SUBJECTS.map(function(sub){ return '<th>'+sub.substring(0,4)+'</th>'; }).join('') +
+    '<th>Tot</th><th>%</th><th>Grd</th><th>Res</th></tr></thead><tbody>' +
+    examRows +
+    '<tr class="tr"><td class="L" colspan="2">Subj Total</td>'+subjTotCells+'<td colspan="4"></td></tr>' +
+    '<tr class="gr"><td class="L" colspan="2"><b>GRAND TOTAL</b></td>' +
+    '<td colspan="'+SUBJECTS.length+'"></td>' +
+    '<td><b>'+(grandMax?grandTot:'-')+'</b></td>' +
+    '<td style="color:'+(overallPct!==null?pctColor(overallPct):'#94a3b8')+';font-weight:800">'+(overallPct!==null?overallPct+'%':'-')+'</td>' +
+    '<td><b>'+og+'</b></td>' +
+    '<td>'+(overallPct!==null?'<b style="color:'+(overallPass?'#16a34a':'#dc2626')+'">'+(overallPass?'Pass':'Fail')+'</b>':'-')+'</td>' +
+    '</tr></tbody></table></div></div>';
+
+  if (overallPct!==null) {
+    html += '<div class="pc-res '+(overallPass?'pass':'fail')+'">' +
+      '<div class="pc-circ"><div class="pc-pct">'+overallPct+'%</div><div class="pc-pl">Overall</div></div>' +
+      '<div class="pc-ri"><h4>'+(overallPass?'✅ PROMOTED':'❌ NOT PROMOTED')+'</h4>' +
+      '<p>Total: '+grandTot+'/'+grandMax+(rank?' | Rank: #'+rank:'')+'</p></div>' +
+      '<div class="pc-gb">'+og+'</div></div>';
+  }
+
+  html +=
+    '<div class="pc-sec" style="padding-top:6px"><div class="pc-sec-t">💬 Remarks</div>' +
+    '<div class="pc-rmk">"'+remarks+'"</div></div>' +
+    '<div class="pc-sigs">' +
+    '<div class="pc-sig"><div class="pc-sline"></div><div class="pc-slbl">Class Teacher</div></div>' +
+    '<div class="pc-seal">SCHOOL SEAL</div>' +
+    '<div class="pc-sig"><div class="pc-sline"></div><div class="pc-slbl">Headmaster</div></div>' +
+    '</div>' +
+    '<div class="pc-foot">'+SCHOOL+' | Chinna Guruvaluru | Estd. 1996<br>Generated by DAS Student Manager | AY 2026–27</div>';
+
+  document.getElementById('pc-content').innerHTML = html;
+}
+
+// ═══════════════════════════════════
+// PROGRESS CARD SHARING
+// ═══════════════════════════════════
+function pcWhatsApp() {
+  var s = curCardStu;
+  if (!s) { showInfo('No student selected.','⚠️'); return; }
+  if (!s.mobile) { showInfo('No mobile number for '+s.name+'. Please add it in Students tab.','⚠️'); return; }
+
+  var examSel = document.getElementById('rpt-exam').value;
+  var examLabel = examSel==='ALL'?'Full Year':examSel;
+  var examList  = examSel==='ALL'?EXAMS:EXAMS.filter(function(e){ return e.name===examSel; });
+  var marksText = '';
+
+  examList.forEach(function(exam){
+    var tot=0,cnt=0,lines='';
+    SUBJECTS.forEach(function(sub){
+      var m=s.marks&&s.marks[exam.name]?s.marks[exam.name][sub]:undefined;
+      if(m!==undefined){tot+=m;cnt++;}
+    lines += '  ' + sub + ': ' + (m !== undefined ? m + '/' + exam.max : '-') + '\n';
+    });
+    var fullMax=exam.max*SUBJECTS.length;
+    var pct=cnt===SUBJECTS.length?Math.round((tot/fullMax)*100):null;
+    var grd=pct!==null?getGrade(pct):'-';
+    marksText += '📝 *' + exam.name + ' (' + exam.month + ')* — Max: ' + exam.max + '\n' + lines;
+    marksText += '  Total: *' + (cnt>0?tot:'-') + '/' + (cnt>0?fullMax:'-') + '*';
+    if(pct!==null) marksText+=' | '+pct+'% | Grade: *'+grd+'*';
+    marksText += '\n\n';
+  });
+
+  var examSel = document.getElementById('rpt-exam') ? document.getElementById('rpt-exam').value : 'ALL';
+  var examLabel = examSel === 'ALL' ? 'Full Year' : examSel;
+  var examList2 = examSel === 'ALL' ? EXAMS : EXAMS.filter(function(e){ return e.name === examSel; });
+  var marksText2 = '';
+  examList2.forEach(function(exam) {
+    var tot2=0, cnt2=0, lines2='';
+    SUBJECTS.forEach(function(sub) {
+      var m = s.marks && s.marks[exam.name] ? s.marks[exam.name][sub] : undefined;
+      if (m !== undefined) { tot2 += m; cnt2++; }
+      lines2 += '  ' + sub + ': ' + (m !== undefined ? m + '/' + exam.max : '-') + '\n';
+    });
+    var fullMax2 = exam.max * SUBJECTS.length;
+    var pct2 = cnt2 === SUBJECTS.length ? Math.round((tot2/fullMax2)*100) : null;
+    var grd2 = pct2 !== null ? getGrade(pct2) : '-';
+    marksText2 += '\ud83d\udcdd *' + exam.name + ' (' + exam.month + ')* \u2014 Max: ' + exam.max + '\n';
+    marksText2 += lines2;
+    marksText2 += '  Total: *' + (cnt2>0?tot2:'-') + '/' + (cnt2>0?fullMax2:'-') + '*';
+    if (pct2 !== null) marksText2 += ' | ' + pct2 + '% | Grade: *' + grd2 + '*';
+    marksText2 += '\n\n';
+  });
+  var msg = '\ud83d\udcda *' + SCHOOL + '*\n' +
+    'Class 8 | Academic Year ' + YEAR + '\n\n' +
+    'Dear Parent of *' + s.name + '*\n' +
+    'Roll No: ' + s.roll + '\n\n' +
+    '\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n' +
+    marksText2 +
+    '\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n' +
+    'Exam: ' + examLabel + '\n' +
+    'Regards,\nClass Teacher\nDAS Student Manager';
+    openWA(s.mobile, msg);
+}
+
+function pcPrint() {
+  var content = document.getElementById('pc-content');
+  if (!content||!content.innerHTML.trim()) { showInfo('Please generate a card first.','⚠️'); return; }
+  var allCSS = '';
+  try {
+    Array.from(document.styleSheets).forEach(function(sheet){
+      try { Array.from(sheet.cssRules).forEach(function(r){ allCSS+=r.cssText+'\n'; }); }
+      catch(e){}
+    });
+  } catch(e){}
+  var win = window.open('','_blank');
+  if (!win) { showInfo('Please allow popups to print.','⚠️'); return; }
+  win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Progress Card</title><style>'+allCSS+'body{margin:0;padding:0;background:white;font-family:Poppins,sans-serif;}@media print{body{margin:0;}}</style></head><body>'+content.innerHTML+'<script>window.onload=function(){window.print();}<\/script></body></html>');
+  win.document.close();
+}
+
+function pcCopyText() {
+  var s = curCardStu;
+  if (!s) { showInfo('No student selected.','⚠️'); return; }
+  var examSel  = document.getElementById('rpt-exam').value;
+  var examLabel = examSel==='ALL'?'Full Year':examSel;
+  var examList  = examSel==='ALL'?EXAMS:EXAMS.filter(function(e){ return e.name===examSel; });
+  var text = SCHOOL + '\nClass 8 | AY ' + YEAR + '\n\nStudent: ' + s.name + '\nRoll: ' + s.roll + '\nExam: ' + examLabel + '\n\n';
+  examList.forEach(function(exam) {
+    text += exam.name + ' (' + exam.month + ') -- Max: ' + exam.max + '\n';
+    var tot=0, cnt=0;
+    SUBJECTS.forEach(function(sub) {
+      var m = s.marks && s.marks[exam.name] ? s.marks[exam.name][sub] : undefined;
+      if (m !== undefined) { tot += m; cnt++; }
+      text += '  ' + sub + ': ' + (m !== undefined ? m + '/' + exam.max : '-') + '\n';
+    });
+    var fullMax = exam.max * SUBJECTS.length;
+    if (cnt > 0) text += '  Total: ' + tot + '/' + fullMax + (cnt === SUBJECTS.length ? ' (' + Math.round((tot/fullMax)*100) + '%)' : '') + '\n\n';
+  });
+    if (navigator.clipboard&&navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function(){ toast('✅ Copied to clipboard!'); });
+  } else {
+    var ta=document.createElement('textarea');
+    ta.value=text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    toast('✅ Copied to clipboard!');
+  }
+}
+
+// ═══════════════════════════════════
+// WHATSAPP
+// ═══════════════════════════════════
+function initWA() {
+  wType('custom');
+  renderWAList();
+  var sorted=students.slice().sort(function(a,b){ return a.roll-b.roll; });
+  var opts='<option value="">-- Select --</option>'+sorted.map(function(s){ return '<option value="'+s.id+'">'+s.roll+'. '+s.name+'</option>'; }).join('');
+  document.getElementById('wa-stu').innerHTML=opts;
+  document.getElementById('wa-marks-preview-box').style.display='none';
+  document.getElementById('wa-bulk-list').innerHTML='';
+}
+
+function wType(t) {
+  document.getElementById('wa-custom').style.display=t==='custom'?'block':'none';
+  document.getElementById('wa-marks').style.display=t==='marks'?'block':'none';
+  document.getElementById('wt-custom').classList.toggle('sel',t==='custom');
+  document.getElementById('wt-marks').classList.toggle('sel',t==='marks');
+}
+
+function renderWAList() {
+  var sorted=students.slice().sort(function(a,b){ return a.roll-b.roll; });
+  var el=document.getElementById('wa-list');
+  if(!el) return;
+  if(!sorted.length){ el.innerHTML='<div class="empty"><p>No students yet.</p></div>'; return; }
+  el.innerHTML=sorted.map(function(s){
+    return '<label style="display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid #e2e8f0;cursor:pointer">' +
+      '<input type="checkbox" class="wa-chk" value="'+s.id+'" style="width:18px;height:18px;accent-color:#16a34a;flex-shrink:0" onchange="updateWA()">' +
+      '<div><div style="font-size:0.78rem;font-weight:700">'+s.roll+'. '+s.name+'</div>' +
+      '<div style="font-size:0.62rem;color:#64748b">'+(s.mobile?'📱 '+s.mobile:'⚠️ No mobile')+'</div></div></label>';
+  }).join('');
+  updateWA();
+}
+
+function selAll(val) {
+  document.querySelectorAll('.wa-chk').forEach(function(c){ c.checked=val; });
+  updateWA();
+}
+
+function updateWA() {
+  var checked=document.querySelectorAll('.wa-chk:checked');
+  var countEl=document.getElementById('wa-count');
+  if(countEl) countEl.textContent=checked.length+' selected';
+  var msg=document.getElementById('wa-msg')?document.getElementById('wa-msg').value.trim():'';
+  var previewBox=document.getElementById('wa-preview-box');
+  var previewTxt=document.getElementById('wa-preview');
+  if(checked.length>0&&msg&&previewBox&&previewTxt){
+    var firstId=parseInt(checked[0].value);
+    var s=students.find(function(x){ return x.id===firstId; });
+    if(s){ previewBox.style.display='block'; previewTxt.textContent=buildCustomMsg(s,msg); }
+  } else if(previewBox){ previewBox.style.display='none'; }
+}
+
+function buildCustomMsg(s,msg){
+  return '\ud83d\udcda *'+SCHOOL+'*\nClass 8 \u2014 Academic Year '+YEAR+'\n\nDear Parent of *'+s.name+'* (Roll: '+s.roll+'),\n\n'+msg+'\n\nRegards,\nClass Teacher\n'+SCHOOL;
+}
+
+function sendCustom(){
+  var msg=document.getElementById('wa-msg')?document.getElementById('wa-msg').value.trim():'';
+  if(!msg){ showInfo('Please type a message.','⚠️'); return; }
+  var checked=Array.from(document.querySelectorAll('.wa-chk:checked'));
+  if(!checked.length){ showInfo('Please select at least one student.','⚠️'); return; }
+  var selected=checked.map(function(c){ return students.find(function(s){ return s.id===parseInt(c.value); }); }).filter(Boolean);
+  var hasMobile=selected.filter(function(s){ return s.mobile; });
+  var noMobile=selected.filter(function(s){ return !s.mobile; });
+  if(!hasMobile.length){ showInfo('None of the selected students have a mobile number!','⚠️'); return; }
+  hasMobile.forEach(function(s,i){ setTimeout(function(){ openWA(s.mobile,buildCustomMsg(s,msg)); },i*1500); });
+  if(noMobile.length) toast('Sending to '+hasMobile.length+' students. '+noMobile.length+' skipped (no number).');
+}
+
+function previewMarks(){
+  var id=parseInt(document.getElementById('wa-stu').value);
+  var examName=document.getElementById('wa-exam').value;
+  var box=document.getElementById('wa-marks-preview-box');
+  var prev=document.getElementById('wa-marks-prev');
+  if(!id||!examName||!box||!prev){ if(box) box.style.display='none'; return; }
+  var s=students.find(function(x){ return x.id===id; });
+  if(!s){ box.style.display='none'; return; }
+  box.style.display='block';
+  prev.textContent=buildMarksMsg(s,examName);
+}
+
+function buildMarksMsg(s,examName){
+  var exam=EXAMS.find(function(e){ return e.name===examName; });
+  if(!exam) return '';
+  var lines='',tot=0,cnt=0;
+  SUBJECTS.forEach(function(sub){
+    var m=s.marks&&s.marks[examName]?s.marks[examName][sub]:undefined;
+    if(m!==undefined){tot+=m;cnt++;}
+    lines+='  '+sub+': '+(m!==undefined?m+'/'+exam.max:'-')+'\n';
+  });
+  var fullMax=exam.max*SUBJECTS.length;
+  var pct=cnt===SUBJECTS.length?Math.round((tot/fullMax)*100):null;
+  var grd=pct!==null?getGrade(pct):'-';
+  var passed=pct!==null&&pct>=PASS;
+  var ranked=students.map(function(st){
+    var t=0,c=0;
+    SUBJECTS.forEach(function(sub){ var m=st.marks&&st.marks[examName]?st.marks[examName][sub]:undefined; if(m!==undefined){t+=m;c++;} });
+    return {id:st.id,tot:c===SUBJECTS.length?t:null};
+  }).filter(function(x){ return x.tot!==null; }).sort(function(a,b){ return b.tot-a.tot; });
+  var rankIdx=ranked.findIndex(function(x){ return x.id===s.id; });
+  var rank=rankIdx>=0?rankIdx+1:null;
+  return '\ud83d\udcda *'+SCHOOL+'*\nClass 8 | Academic Year '+YEAR+'\n\nDear Parent of *'+s.name+'*\nRoll No: '+s.roll+'\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\ud83d\udcdd *'+examName+' ('+exam.month+')*\nMax per Subject: '+exam.max+'\n\n*Subject Marks:*\n'+lines+'\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\ud83d\udcca Total: *'+(cnt>0?tot+'/'+fullMax:'-')+'*\n\ud83d\udcc8 Percentage: *'+(pct!==null?pct+'%':'-')+'*\n\ud83c\udf93 Grade: *'+grd+'*\n'+(rank?'\ud83c\udfc6 Rank: *'+rank+'/'+ranked.length+'*\n':'')+'\u2705 Result: *'+(pct!==null?(passed?'PASS':'FAIL'):'-')+'*\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n'+(passed?'\ud83c\udf1f Congratulations! Keep it up!':'\ud83d\udcd6 Please encourage your child to study harder.')+'\n\nRegards,\nClass Teacher\n'+SCHOOL;
+}
+function sendMarks(){
+  var id=parseInt(document.getElementById('wa-stu').value);
+  var examName=document.getElementById('wa-exam').value;
+  if(!id){ showInfo('Please select a student.','⚠️'); return; }
+  if(!examName){ showInfo('Please select an exam.','⚠️'); return; }
+  var s=students.find(function(x){ return x.id===id; });
+  if(!s) return;
+  if(!s.mobile){ showInfo('No mobile number for '+s.name+'. Please add it in Students tab.','⚠️'); return; }
+  openWA(s.mobile,buildMarksMsg(s,examName));
+}
+
+function loadBulk(){
+  var examName=document.getElementById('wa-bulk-exam').value;
+  var out=document.getElementById('wa-bulk-list');
+  if(!examName){ showInfo('Please select an exam.','⚠️'); return; }
+  if(!students.length){ out.innerHTML='<div class="empty"><p>No students.</p></div>'; return; }
+  var exam=EXAMS.find(function(e){ return e.name===examName; });
+  var sorted=students.slice().sort(function(a,b){ return a.roll-b.roll; });
+  out.innerHTML='<div style="font-size:0.68rem;color:#64748b;margin-bottom:8px">Tap 📲 Send next to each student.</div>'+
+    sorted.map(function(s){
+      var hasM=!!s.mobile;
+      var hasMks=SUBJECTS.some(function(sub){ return s.marks&&s.marks[examName]&&s.marks[examName][sub]!==undefined; });
+      var tot=0,cnt=0;
+      SUBJECTS.forEach(function(sub){ var m=s.marks&&s.marks[examName]?s.marks[examName][sub]:undefined; if(m!==undefined){tot+=m;cnt++;} });
+      var fullMax=exam.max*SUBJECTS.length;
+      var pct=cnt===SUBJECTS.length?Math.round((tot/fullMax)*100):null;
+      return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #e2e8f0">' +
+        '<div style="flex:1"><div style="font-size:0.76rem;font-weight:700">'+s.roll+'. '+s.name+'</div>' +
+        '<div style="font-size:0.62rem;color:#64748b">'+(hasM?'📱 '+s.mobile:'⚠️ No mobile')+'</div>' +
+        (pct!==null?'<div style="font-size:0.62rem;font-weight:700;color:'+pctColor(pct)+'">'+tot+'/'+fullMax+' — '+pct+'%</div>':'<div style="font-size:0.62rem;color:#94a3b8">No marks</div>')+
+        '<div style="flex:1"><div style="font-size:0.76rem;font-weight:700">'+s.roll+'. '+s.name+'</div>' +
+        '<div style="font-size:0.62rem;color:#64748b">'+(hasM?'📱 '+s.mobile:'⚠️ No mobile')+'</div>' +
+        (pct!==null?'<div style="font-size:0.62rem;font-weight:700;color:'+pctColor(pct)+'">'+tot+'/'+fullMax+' — '+pct+'%</div>':'<div style="font-size:0.62rem;color:#94a3b8">No marks</div>')+
+        '</div>'+(hasM&&hasMks?'<button class="btn btn-wa send-bulk" data-sid="'+s.id+'" data-exam="'+examName+'" style="padding:6px 10px;font-size:0.65rem">📲 Send</button>':'<button class="btn" style="background:#e2e8f0;color:#94a3b8;padding:6px 10px;font-size:0.65rem" disabled>'+(hasM?'No Marks':'No Number')+'</button>')+'</div>';
+    }).join('');
+  out.querySelectorAll('.send-bulk').forEach(function(btn){
+    btn.addEventListener('click', function(){ sendBulkOne(parseInt(this.dataset.sid), this.dataset.exam); });
+  });
+}
+
+function sendBulkOne(id,examName){
+  var s=students.find(function(x){ return x.id===id; });
+  if(s) openWA(s.mobile,buildMarksMsg(s,examName));
+}
+
+// ═══════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════
+function renderDash(){
+  document.getElementById('d-total').textContent=students.length;
+  var done=EXAMS.filter(function(e){ return students.some(function(s){ return Object.keys((s.marks&&s.marks[e.name])||{}).length>0; }); }).length;
+  document.getElementById('d-exams').textContent=done;
+  var pc=0,fc=0;
+  students.forEach(function(s){
+    var t=0,m=0,c=0;
+    EXAMS.forEach(function(e){ SUBJECTS.forEach(function(sub){ var v=s.marks&&s.marks[e.name]?s.marks[e.name][sub]:undefined; if(v!==undefined){t+=v;m+=e.max;c++;} }); });
+    if(!c) return;
+    Math.round((t/m)*100)>=PASS?pc++:fc++;
+  });
+  document.getElementById('d-pass').textContent=pc;
+  document.getElementById('d-fail').textContent=fc;
+  var ranked=students.map(function(s){
+    var t=0,m=0,c=0;
+    EXAMS.forEach(function(e){ SUBJECTS.forEach(function(sub){ var v=s.marks&&s.marks[e.name]?s.marks[e.name][sub]:undefined; if(v!==undefined){t+=v;m+=e.max;c++;} }); });
+    return Object.assign({},s,{pct:c?Math.round((t/m)*100):null});
+  }).filter(function(s){ return s.pct!==null; }).sort(function(a,b){ return b.pct-a.pct; });
+  var t5=document.getElementById('d-top5');
+  t5.innerHTML=ranked.length?ranked.slice(0,5).map(function(s,i){
+    return '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">' +
+      '<div style="width:26px;height:26px;border-radius:50%;background:'+(i===0?'#f97316':'#1a56b0')+';color:white;display:flex;align-items:center;justify-content:center;font-size:0.68rem;font-weight:800;flex-shrink:0">'+(i+1)+'</div>' +
+      '<div style="flex:1"><div style="font-size:0.76rem;font-weight:700">'+s.roll+'. '+s.name+'</div>' +
+      '<div class="pw"><div class="pf" style="width:'+s.pct+'%;background:'+pctColor(s.pct)+'"></div></div></div>' +
+      '<div style="font-size:0.78rem;font-weight:800;color:#003580">'+s.pct+'%</div></div>';
+  }).join(''):'<div class="empty"><div class="ei">📚</div><p>Enter marks to see rankings.</p></div>';
+  var hasAny=EXAMS.some(function(e){ return students.some(function(s){ return Object.keys((s.marks&&s.marks[e.name])||{}).length>0; }); });
+  var avgEl=document.getElementById('d-avg');
+  avgEl.innerHTML=!hasAny?'<div class="empty"><p>No marks yet.</p></div>':
+    EXAMS.map(function(e){
+      var vals=[];
+      students.forEach(function(s){ SUBJECTS.forEach(function(sub){ var m=s.marks&&s.marks[e.name]?s.marks[e.name][sub]:undefined; if(m!==undefined) vals.push(m/e.max*100); }); });
+      if(!vals.length) return '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:0.72rem;font-weight:700;width:36px">'+e.name+'</span><span style="font-size:0.68rem;color:#94a3b8">No data</span></div>';
+      var avg=Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length);
+      return '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">' +
+        '<span style="font-size:0.72rem;font-weight:700;width:36px;flex-shrink:0">'+e.name+'</span>' +
+        '<div style="flex:1"><div class="pw"><div class="pf" style="width:'+avg+'%;background:'+pctColor(avg)+'"></div></div></div>' +
+        '<span style="font-size:0.7rem;font-weight:700;color:#003580;width:34px;text-align:right">'+avg+'%</span></div>';
+    }).join('');
+}
+
+// ═══════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════
+function pctColor(p){
+  if(p>=75) return '#16a34a';
+  if(p>=50) return '#0ea5e9';
+  if(p>=35) return '#f59e0b';
+  return '#dc2626';
+}
+function getGrade(p){
+  if(p>=90) return 'A+';
+  if(p>=75) return 'A';
+  if(p>=60) return 'B+';
+  if(p>=50) return 'B';
+  if(p>=35) return 'C';
+  return 'F';
+}
+function openWA(mobile,text){
+  var num=mobile.replace(/\s+/g,'').replace(/^\+91/,'').replace(/^0/,'');
+  var url='https://wa.me/91'+num+'?text='+encodeURIComponent(text);
+  if(window.AndroidBridge&&window.AndroidBridge.shareWhatsApp){
+    window.AndroidBridge.shareWhatsApp('91'+num,text);
+  } else {
+    window.open(url,'_blank');
+  }
+}
+function exportCSV(){
+  if(!students.length){ showInfo('No students to export.','⚠️'); return; }
+  var sorted=students.slice().sort(function(a,b){ return a.roll-b.roll; });
+  var csv='Roll,Name,Father,Mother,Mobile,Aadhaar,Gender,Address\n';
+  sorted.forEach(function(s){ csv+='"'+s.roll+'","'+s.name+'","'+s.father+'","'+(s.mother||'')+'","'+(s.mobile||'')+'","'+(s.aadhaar||'')+'","'+(s.gender||'')+'","'+(s.address||'')+'"\n'; });
+  var filename='SSVHS_Class8_Students.csv';
+  if(window.AndroidBridge&&window.AndroidBridge.saveCSV){
+    window.AndroidBridge.saveCSV(filename,csv);
+  } else {
+    var a=document.createElement('a');
+    a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+    a.download=filename; a.click();
+  }
+}
+
+// ═══════════════════════════════════
+// INIT
+// ═══════════════════════════════════
+renderDash();
+renderStudents();
+</script>
+</body>
+</html>
